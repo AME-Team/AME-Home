@@ -1,15 +1,20 @@
-import { ArrowUpRight, Github } from 'lucide-react'
+import Image from 'next/image'
+import { ArrowUpRight } from 'lucide-react'
 import type { Dictionary, Locale } from '@/dictionaries'
 import { LINKS, PROJECTS } from '@/data/site'
+import teamLogo from '@/assets/images/ame-team.png'
+import BrandIcon from '../icons/BrandIcon'
 import Section from '../layout/Section'
 import AtCoderStatus from './AtCoderStatus'
 
 export default function SoftwareSection({
   lang,
   dict,
+  images,
 }: {
   lang: Locale
   dict: Dictionary['software']
+  images: Dictionary['images']
 }): React.ReactNode {
   return (
     <Section
@@ -23,11 +28,32 @@ export default function SoftwareSection({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors duration-150 ease-out hover:text-primary-hover"
         >
-          <Github className="size-4" aria-hidden="true" />
+          <BrandIcon kind="github" className="size-4" />
           {dict.open}
         </a>
       }
     >
+      <a
+        href={LINKS.githubOrg}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group mb-8 flex items-center gap-4 rounded-lg border border-gray-200 bg-white p-6 transition-colors duration-150 ease-out hover:border-primary-border dark:border-gray-700 dark:bg-gray-800"
+      >
+        <Image
+          src={teamLogo}
+          alt={images.teamAlt}
+          className="size-16 shrink-0 rounded-full object-cover"
+        />
+        <span>
+          <span className="block text-base font-semibold text-gray-900 transition-colors duration-150 ease-out group-hover:text-primary dark:text-gray-100">
+            {dict.team.title}
+          </span>
+          <span className="mt-1 block text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            {dict.team.description}
+          </span>
+        </span>
+      </a>
+
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {PROJECTS.map((project) => (
           <a

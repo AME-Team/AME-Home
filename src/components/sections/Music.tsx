@@ -1,7 +1,11 @@
-import { ArrowUpRight, ShoppingBag, Youtube } from 'lucide-react'
+import Image from 'next/image'
+import { ArrowUpRight, ShoppingBag } from 'lucide-react'
 import type { Dictionary, Locale } from '@/dictionaries'
 import { LINKS, SCORES, scoreTitle, type Score } from '@/data/site'
 import { formatDate, formatPrice } from '@/lib/format'
+import sheetMusicIcon from '@/assets/images/ame-sheet-music-icon.png'
+import sheetMusicBanner from '@/assets/images/ame-sheet-music-banner.webp'
+import BrandIcon from '../icons/BrandIcon'
 import Section from '../layout/Section'
 
 function ScoreCard({
@@ -57,7 +61,7 @@ function ScoreCard({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-gray-600 transition-colors duration-150 ease-out hover:text-primary dark:text-gray-400"
           >
-            <Youtube className="size-4" aria-hidden="true" />
+            <BrandIcon kind="youtube" className="size-4" />
             {dict.video}
           </a>
         )}
@@ -69,9 +73,11 @@ function ScoreCard({
 export default function MusicSection({
   lang,
   dict,
+  images,
 }: {
   lang: Locale
   dict: Dictionary['music']
+  images: Dictionary['images']
 }): React.ReactNode {
   return (
     <Section
@@ -90,6 +96,21 @@ export default function MusicSection({
         </a>
       }
     >
+      <div className="mb-8 flex items-center gap-4">
+        <Image
+          src={sheetMusicIcon}
+          alt={images.sheetMusicIconAlt}
+          className="size-12 rounded-md border border-gray-200 bg-white object-contain p-1 dark:border-gray-700"
+        />
+        <p className="text-base font-semibold text-gray-900 dark:text-gray-100">{dict.brand}</p>
+      </div>
+
+      <Image
+        src={sheetMusicBanner}
+        alt={images.sheetMusicBannerAlt}
+        className="mb-8 aspect-[21/9] w-full rounded-lg object-cover"
+      />
+
       <div className="grid gap-6 sm:grid-cols-2">
         {SCORES.map((score) => (
           <ScoreCard key={score.id} score={score} lang={lang} dict={dict} />
@@ -103,7 +124,7 @@ export default function MusicSection({
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 font-medium text-gray-600 transition-colors duration-150 ease-out hover:text-primary dark:text-gray-400"
         >
-          <Youtube className="size-4" aria-hidden="true" />
+          <BrandIcon kind="youtube" className="size-4" />
           {dict.channelLink}
         </a>
       </div>

@@ -43,7 +43,8 @@
     "difficulty": {
       "intermediate": "中級"
     },
-    "pages": "{count}ページ"
+    "pages": "{count}ページ",
+    "brand": "AME-Sheet-Music"
   },
   "software": {
     "title": "ソフトウェア",
@@ -69,6 +70,10 @@
       "highest": "Highest",
       "matches": "参加回数",
       "lastContest": "最終参加"
+    },
+    "team": {
+      "title": "AME-Team",
+      "description": "GitHub で開発を行うチームです。このサイトは AME-Team のホームページです。"
     }
   },
   "writing": {
@@ -111,5 +116,11 @@
     "design": "Design",
     "designName": "AME-Design-Skills",
     "copyright": "© 2026 AME"
+  },
+  "images": {
+    "penguinAlt": "AmePenguin（個人アイコン）",
+    "sheetMusicIconAlt": "AME-Sheet-Music のアイコン",
+    "sheetMusicBannerAlt": "ピアノや弦楽器、楽譜が並ぶ音楽スタジオのイメージ",
+    "teamAlt": "AME-Team のロゴ"
   }
 }

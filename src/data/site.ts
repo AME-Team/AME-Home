@@ -334,3 +334,31 @@ export function getRecentActivity(lang: Locale, limit = 3): Activity[] {
 
   return items.sort((a, b) => toTimestamp(b.date) - toTimestamp(a.date)).slice(0, limit)
 }
+
+export type SocialKey =
+  | 'github'
+  | 'x'
+  | 'youtube'
+  | 'note'
+  | 'qiita'
+  | 'atcoder'
+  | 'piascore'
+  | 'team'
+
+export interface SocialAccount {
+  key: SocialKey
+  label: string
+  href: string
+}
+
+/** 公式アカウント一覧（アイコン付きリンクの表示順）。 */
+export const SOCIAL_ACCOUNTS: SocialAccount[] = [
+  { key: 'piascore', label: 'Piascore', href: LINKS.piascore },
+  { key: 'youtube', label: 'YouTube', href: LINKS.youtube },
+  { key: 'github', label: 'GitHub', href: LINKS.github },
+  { key: 'team', label: 'AME-Team', href: LINKS.githubOrg },
+  { key: 'note', label: 'Note', href: LINKS.note },
+  { key: 'qiita', label: 'Qiita', href: LINKS.qiita },
+  { key: 'atcoder', label: 'AtCoder', href: LINKS.atcoder },
+  { key: 'x', label: 'X', href: LINKS.x },
+]
