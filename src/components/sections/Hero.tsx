@@ -1,7 +1,11 @@
-import { ArrowRight, Clock, Github, Music } from 'lucide-react'
+import Image from 'next/image'
+import { ArrowRight, Clock, Music } from 'lucide-react'
 import type { Dictionary, Locale } from '@/dictionaries'
 import { getRecentActivity, LINKS, type ActivityKind } from '@/data/site'
 import { formatDate } from '@/lib/format'
+import penguin from '@/assets/images/ame-penguin.png'
+import BrandIcon from '../icons/BrandIcon'
+import SocialLinks from '../layout/SocialLinks'
 
 export default function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }): React.ReactNode {
   const activities = getRecentActivity(lang)
@@ -16,6 +20,12 @@ export default function Hero({ lang, dict }: { lang: Locale; dict: Dictionary })
       <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:items-start">
           <div>
+            <Image
+              src={penguin}
+              alt={dict.images.penguinAlt}
+              priority
+              className="mb-6 size-14 rounded-full bg-gray-100 object-cover dark:bg-gray-700"
+            />
             <h1
               className={`text-3xl font-bold leading-tight text-gray-900 sm:text-4xl dark:text-gray-100 ${
                 lang === 'ja' ? 'tracking-wide' : 'tracking-tight'
@@ -42,7 +52,7 @@ export default function Hero({ lang, dict }: { lang: Locale; dict: Dictionary })
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-3 text-sm font-semibold text-gray-800 transition-colors duration-150 ease-out hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
               >
-                <Github className="size-4" aria-hidden="true" />
+                <BrandIcon kind="github" className="size-4" />
                 {dict.hero.secondaryCta}
               </a>
               <a
@@ -53,6 +63,8 @@ export default function Hero({ lang, dict }: { lang: Locale; dict: Dictionary })
                 <ArrowRight className="size-4" aria-hidden="true" />
               </a>
             </div>
+
+            <SocialLinks variant="icons" className="mt-8" />
           </div>
 
           <aside

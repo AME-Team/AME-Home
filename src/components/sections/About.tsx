@@ -1,7 +1,15 @@
 import type { Dictionary } from '@/dictionaries'
+import Image from 'next/image'
+import penguin from '@/assets/images/ame-penguin.png'
 import Section from '../layout/Section'
 
-export default function AboutSection({ dict }: { dict: Dictionary['about'] }): React.ReactNode {
+export default function AboutSection({
+  dict,
+  imageAlt,
+}: {
+  dict: Dictionary['about']
+  imageAlt: string
+}): React.ReactNode {
   const facts = Object.values(dict.facts)
 
   return (
@@ -14,7 +22,12 @@ export default function AboutSection({ dict }: { dict: Dictionary['about'] }): R
         </div>
 
         <div className="rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
-          <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+          <Image
+            src={penguin}
+            alt={imageAlt}
+            className="size-20 rounded-full bg-gray-100 object-cover dark:bg-gray-700"
+          />
+          <h3 className="mt-4 text-sm font-semibold text-gray-900 dark:text-gray-100">
             {dict.factsTitle}
           </h3>
           <dl className="mt-4 space-y-4">

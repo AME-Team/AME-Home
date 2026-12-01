@@ -26,10 +26,10 @@ export default async function Home({
       <Header lang={lang} dict={dict} />
       <main id="content" className="flex-1">
         <Hero lang={lang} dict={dict} />
-        <MusicSection lang={lang} dict={dict.music} />
-        <SoftwareSection lang={lang} dict={dict.software} />
+        <MusicSection lang={lang} dict={dict.music} images={dict.images} />
+        <SoftwareSection lang={lang} dict={dict.software} images={dict.images} />
         <WritingSection lang={lang} dict={dict.writing} />
-        <AboutSection dict={dict.about} />
+        <AboutSection dict={dict.about} imageAlt={dict.images.penguinAlt} />
       </main>
       <Footer lang={lang} dict={dict} />
     </>

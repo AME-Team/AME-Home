@@ -1,13 +1,9 @@
-import { ArrowRight, FileText, PenLine } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import type { Dictionary, Locale } from '@/dictionaries'
 import { LINKS, getPosts, postTitle, type Post, type PostSource } from '@/data/site'
 import { formatDate } from '@/lib/format'
+import BrandIcon from '../icons/BrandIcon'
 import Section from '../layout/Section'
-
-const SOURCE_ICONS = {
-  note: FileText,
-  qiita: PenLine,
-} as const
 
 function PostColumn({
   source,
@@ -24,12 +20,10 @@ function PostColumn({
   posts: Post[]
   lang: Locale
 }): React.ReactNode {
-  const Icon = SOURCE_ICONS[source]
-
   return (
     <div className="flex h-full flex-col">
       <h3 className="flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-gray-100">
-        <Icon className="size-4 text-primary" aria-hidden="true" />
+        <BrandIcon kind={source} className="size-4 text-primary" />
         {label}
       </h3>
 

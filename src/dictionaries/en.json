@@ -43,7 +43,8 @@
     "difficulty": {
       "intermediate": "Intermediate"
     },
-    "pages": "{count} pages"
+    "pages": "{count} pages",
+    "brand": "AME-Sheet-Music"
   },
   "software": {
     "title": "Software",
@@ -69,6 +70,10 @@
       "highest": "Highest",
       "matches": "Rated contests",
       "lastContest": "Last contest"
+    },
+    "team": {
+      "title": "AME-Team",
+      "description": "A development team on GitHub. This site is the home page of AME-Team."
     }
   },
   "writing": {
@@ -111,5 +116,11 @@
     "design": "Design",
     "designName": "AME-Design-Skills",
     "copyright": "© 2026 AME"
+  },
+  "images": {
+    "penguinAlt": "AmePenguin, personal icon",
+    "sheetMusicIconAlt": "AME-Sheet-Music icon",
+    "sheetMusicBannerAlt": "A music studio with a piano, string instruments and sheet music",
+    "teamAlt": "AME-Team logo"
   }
 }
