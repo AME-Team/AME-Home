@@ -15,19 +15,21 @@ export default function AboutSection({
   return (
     <Section id="about" title={dict.title} description={dict.lead}>
       <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-4 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-          <p>{dict.p1}</p>
-          <p>{dict.p2}</p>
-          <p>{dict.p3}</p>
-        </div>
-
-        <div className="rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
+        <div>
           <Image
             src={penguin}
             alt={imageAlt}
-            className="size-20 rounded-full bg-gray-100 object-cover dark:bg-gray-700"
+            className="mb-6 size-20 rounded-full bg-gray-100 object-cover dark:bg-gray-700"
           />
-          <h3 className="mt-4 text-sm font-semibold text-gray-900 dark:text-gray-100">
+          <div className="space-y-4 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+            <p>{dict.p1}</p>
+            <p>{dict.p2}</p>
+            <p>{dict.p3}</p>
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
+          <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
             {dict.factsTitle}
           </h3>
           <dl className="mt-4 space-y-4">
