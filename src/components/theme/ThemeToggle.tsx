@@ -1,7 +1,7 @@
 'use client'
 
 import { Monitor, Moon, Sun } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 
 type ThemeMode = 'light' | 'dark' | 'system'
 
@@ -39,7 +39,7 @@ function applyTheme(mode: ThemeMode): void {
   document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
 }
 
-function saveMode(mode: ThemeMode): void {
+function writeMode(mode: ThemeMode): void {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     const parsed: unknown = raw === null ? {} : JSON.parse(raw)
@@ -52,19 +52,38 @@ function saveMode(mode: ThemeMode): void {
   }
 }
 
+// テーマ設定はコンポーネント外のストアに置き、SSR とハイドレーション時は 'system' を返す。
+// これで初期 HTML とハイドレーション結果が一致し、マウント後に保存値へ切り替わる。
+let currentMode: ThemeMode | null = null
+let listeners: (() => void)[] = []
+
+function getMode(): ThemeMode {
+  currentMode ??= readMode()
+  return currentMode
+}
+
+function getServerMode(): ThemeMode {
+  return 'system'
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners = [...listeners, listener]
+  return () => {
+    listeners = listeners.filter((item) => item !== listener)
+  }
+}
+
+function setMode(mode: ThemeMode): void {
+  currentMode = mode
+  writeMode(mode)
+  for (const listener of listeners) listener()
+}
+
 export default function ThemeToggle({ labels }: { labels: ThemeLabels }): React.ReactNode {
-  const [mode, setMode] = useState<ThemeMode>('system')
-  const [mounted, setMounted] = useState(false)
+  const mode = useSyncExternalStore(subscribe, getMode, getServerMode)
 
   useEffect(() => {
-    setMode(readMode())
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
-    if (!mounted) return
     applyTheme(mode)
-    saveMode(mode)
 
     if (mode !== 'system') return
     const media = window.matchMedia('(prefers-color-scheme: dark)')
@@ -75,7 +94,7 @@ export default function ThemeToggle({ labels }: { labels: ThemeLabels }): React.
     return () => {
       media.removeEventListener('change', onChange)
     }
-  }, [mode, mounted])
+  }, [mode])
 
   const Icon = mode === 'light' ? Sun : mode === 'dark' ? Moon : Monitor
   const label = labels[mode]

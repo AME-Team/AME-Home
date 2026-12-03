@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from 'next'
+import { notFound } from 'next/navigation'
 import '@/app/globals.css'
-import { getDictionary, type Locale } from '@/dictionaries'
+import { getDictionary, isLocale } from '@/dictionaries'
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ lang: Locale }>
+  params: Promise<{ lang: string }>
 }): Promise<Metadata> {
   const { lang } = await params
+  if (!isLocale(lang)) notFound()
   const dict = await getDictionary(lang)
 
   return {
@@ -49,9 +51,10 @@ export default async function RootLayout({
   params,
 }: Readonly<{
   children: React.ReactNode
-  params: Promise<{ lang: Locale }>
+  params: Promise<{ lang: string }>
 }>): Promise<React.ReactNode> {
   const { lang } = await params
+  if (!isLocale(lang)) notFound()
 
   return (
     <html lang={lang} className="scroll-smooth motion-reduce:scroll-auto" suppressHydrationWarning>
