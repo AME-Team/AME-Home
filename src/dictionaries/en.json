@@ -49,15 +49,12 @@
     "title": "Software",
     "description": "Tools and libraries published on GitHub.",
     "open": "View on GitHub",
-    "paused": "Paused",
     "items": {
       "aiReview": "A review foundation that runs static analysis and AI review on pull requests and pre-commit.",
       "designSkills": "UI/UX and typography rules for TypeScript and Tailwind CSS, packaged as agent Skills.",
       "agentChat": "A local development environment for using OpenCode from the browser.",
-      "aiSandbox": "A Docker sandbox for running Claude Code and OpenCode inside a container.",
       "compression": "A video compression script built on FFmpeg.",
       "notoFonts": "A script that replaces Windows system fonts with Noto Sans.",
-      "notation": "A transcription assistant that turns audio into scores and MIDI. Development is paused for now.",
       "markdownDesign": "A CSS collection for Markdown Preview Enhanced and Marp.",
       "atcoderLibrary": "The C# library I use on AtCoder."
     },

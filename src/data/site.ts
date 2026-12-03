@@ -90,10 +90,8 @@ export type ProjectKey =
   | 'aiReview'
   | 'designSkills'
   | 'agentChat'
-  | 'aiSandbox'
   | 'compression'
   | 'notoFonts'
-  | 'notation'
   | 'markdownDesign'
   | 'atcoderLibrary'
 
@@ -103,7 +101,6 @@ export interface Project {
   href: string
   language: string
   license?: string
-  paused?: boolean
 }
 
 export const PROJECTS: Project[] = [
@@ -128,13 +125,6 @@ export const PROJECTS: Project[] = [
     language: 'TypeScript',
   },
   {
-    key: 'aiSandbox',
-    name: 'AME-AI-Sandbox',
-    href: 'https://github.com/AME-Team/AME-AI-Sandbox',
-    language: 'TypeScript',
-    license: 'MIT',
-  },
-  {
     key: 'compression',
     name: 'AME-Compression',
     href: 'https://github.com/AME-Team/AME-Compression',
@@ -147,13 +137,6 @@ export const PROJECTS: Project[] = [
     href: 'https://github.com/AME-Team/windows-noto-system-fonts',
     language: 'Python',
     license: 'MIT',
-  },
-  {
-    key: 'notation',
-    name: 'AME-Music-Notation-Assistance',
-    href: 'https://github.com/AME-Team/AME-Music-Notation-Assistance',
-    language: 'Python',
-    paused: true,
   },
   {
     key: 'markdownDesign',
