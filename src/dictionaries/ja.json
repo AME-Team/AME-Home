@@ -50,15 +50,12 @@
     "title": "ソフトウェア",
     "description": "GitHub で公開しているツールとライブラリです。",
     "open": "GitHub で見る",
-    "paused": "休止中",
     "items": {
       "aiReview": "静的解析と AI レビューを PR と pre-commit に組み込むためのレビュー基盤です。",
       "designSkills": "TypeScript と Tailwind CSS 向けの UI/UX・タイポグラフィ規約を Skill としてまとめたものです。",
       "agentChat": "OpenCode をブラウザから使うためのローカル開発環境です。",
-      "aiSandbox": "Claude Code や OpenCode をコンテナ内で動かすための Docker サンドボックスです。",
       "compression": "FFmpeg を使った動画圧縮スクリプトです。",
       "notoFonts": "Windows のシステムフォントを Noto Sans に置き換えるためのスクリプトです。",
-      "notation": "音源から採譜して楽譜と MIDI を書き出す楽譜作成支援ツールです。現在は開発を休止しています。",
       "markdownDesign": "Markdown Preview Enhanced や Marp で使える CSS 群です。",
       "atcoderLibrary": "AtCoder で使っている C# のライブラリです。"
     },

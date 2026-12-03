@@ -86,11 +86,6 @@ export default function SoftwareSection({
                   {project.license}
                 </span>
               )}
-              {project.paused === true && (
-                <span className="rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-300">
-                  {dict.paused}
-                </span>
-              )}
             </span>
           </a>
         ))}
