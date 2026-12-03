@@ -31,6 +31,16 @@ const IMAGES = {
   team: teamLogo,
 } as const
 
+// 各サービスの公式ブランドカラー（Simple Icons / 各社ブランドガイドライン）。
+// 黒を基調とするブランドはダークテーマの背景に沈むため白へ反転させる。
+const BRAND_COLORS: Record<'github' | 'x' | 'youtube' | 'note' | 'qiita', string> = {
+  github: 'text-[#181717] dark:text-white',
+  x: 'text-black dark:text-white',
+  youtube: 'text-[#FF0000]',
+  note: 'text-black dark:text-white',
+  qiita: 'text-[#55C500]',
+}
+
 export default function BrandIcon({
   kind,
   className = 'size-5',
@@ -38,13 +48,17 @@ export default function BrandIcon({
   kind: BrandKind
   className?: string
 }): React.ReactNode {
-  if (kind === 'atcoder' || kind === 'piascore' || kind === 'team') {
+  if (kind === 'piascore' || kind === 'team' || kind === 'atcoder') {
+    // AtCoder のロゴは黒一色の紋章画像なので、ダークテーマでは白い角丸の下地を敷いて
+    // 公式カラーのまま読めるようにする（Piascore のロゴも白地が一部になっている）。
     return (
       <Image
         src={IMAGES[kind]}
         alt=""
         aria-hidden="true"
-        className={`${className} ${kind === 'team' ? 'rounded-full' : 'rounded-sm'} object-contain`}
+        className={`${className} ${kind === 'team' ? 'rounded-full' : 'rounded-sm'} object-contain ${
+          kind === 'atcoder' ? 'dark:bg-white dark:p-0.5' : ''
+        }`}
       />
     )
   }
@@ -56,7 +70,7 @@ export default function BrandIcon({
       aria-hidden="true"
       focusable="false"
       fill="currentColor"
-      className={className}
+      className={`${BRAND_COLORS[kind]} ${className}`}
     >
       <path d={PATHS[kind]} />
     </svg>

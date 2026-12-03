@@ -23,7 +23,7 @@ function PostColumn({
   return (
     <div className="flex h-full flex-col">
       <h3 className="flex items-center gap-2 text-base font-semibold text-gray-900 dark:text-gray-100">
-        <BrandIcon kind={source} className="size-4 text-primary" />
+        <BrandIcon kind={source} className="size-4" />
         {label}
       </h3>
 
