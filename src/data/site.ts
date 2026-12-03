@@ -167,6 +167,14 @@ export interface Post {
 export const POSTS: Post[] = [
   {
     source: 'qiita',
+    date: '2026-12-03',
+    title:
+      'Discordで3体のAI Agent（Hermes Agent）を会話させて「AIチーム」を作った話 ― bot同士を会話させる3つのゲートとハマりどころ',
+    titleEn: 'Building an AI team by letting three Hermes Agents talk to each other on Discord',
+    url: 'https://qiita.com/tarminjapan/items/4fee4600e3395a9bbc23',
+  },
+  {
+    source: 'qiita',
     date: '2026-09-19',
     title:
       'Qwen Cloudのアカウント誤削除で利用不能・返金不可になったが、PayPalの異議申し立てで全額返金された話',
