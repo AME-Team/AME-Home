@@ -5,14 +5,16 @@ import MusicSection from '@/components/sections/Music'
 import SoftwareSection from '@/components/sections/Software'
 import WritingSection from '@/components/sections/Writing'
 import AboutSection from '@/components/sections/About'
-import { getDictionary, type Locale } from '@/dictionaries'
+import { notFound } from 'next/navigation'
+import { getDictionary, isLocale } from '@/dictionaries'
 
 export default async function Home({
   params,
 }: {
-  params: Promise<{ lang: Locale }>
+  params: Promise<{ lang: string }>
 }): Promise<React.ReactNode> {
   const { lang } = await params
+  if (!isLocale(lang)) notFound()
   const dict = await getDictionary(lang)
 
   return (

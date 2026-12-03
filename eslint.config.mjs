@@ -1,18 +1,16 @@
-import { FlatCompat } from '@eslint/eslintrc'
 import tseslint from 'typescript-eslint'
+import nextVitals from 'eslint-config-next/core-web-vitals'
+import nextTypescript from 'eslint-config-next/typescript'
 import prettierPlugin from 'eslint-plugin-prettier'
 import prettierConfig from 'eslint-config-prettier'
 import tailwindcssPlugin from 'eslint-plugin-tailwindcss'
-
-const compat = new FlatCompat({
-  baseDirectory: import.meta.dirname,
-})
 
 export default tseslint.config(
   {
     ignores: ['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'node_modules/**'],
   },
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+  ...nextVitals,
+  ...nextTypescript,
   ...tseslint.configs.strict,
   ...tseslint.configs.stylistic,
   prettierConfig,
