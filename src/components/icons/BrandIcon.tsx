@@ -4,14 +4,7 @@ import piascoreLogo from '@/assets/brands/piascore.svg'
 import teamLogo from '@/assets/images/ame-team.png'
 
 export type BrandKind =
-  | 'github'
-  | 'x'
-  | 'youtube'
-  | 'note'
-  | 'qiita'
-  | 'atcoder'
-  | 'piascore'
-  | 'team'
+  'github' | 'x' | 'youtube' | 'note' | 'qiita' | 'atcoder' | 'piascore' | 'team'
 
 // Simple Icons (CC0) のパス。currentColor で描画する。
 const PATHS: Record<'github' | 'x' | 'youtube' | 'note' | 'qiita', string> = {

@@ -327,14 +327,7 @@ export function getRecentActivity(lang: Locale, limit = 3): Activity[] {
 }
 
 export type SocialKey =
-  | 'github'
-  | 'x'
-  | 'youtube'
-  | 'note'
-  | 'qiita'
-  | 'atcoder'
-  | 'piascore'
-  | 'team'
+  'github' | 'x' | 'youtube' | 'note' | 'qiita' | 'atcoder' | 'piascore' | 'team'
 
 export interface SocialAccount {
   key: SocialKey
