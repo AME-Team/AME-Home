@@ -61,7 +61,6 @@ export default tseslint.config(
     rules: {
       'tailwindcss/classnames-order': 'off',
       'tailwindcss/no-custom-classname': 'off',
-      'tailwindcss/migration-from-tailwind-2': 'error',
     },
   },
 )
