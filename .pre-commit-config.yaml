@@ -31,13 +31,13 @@ repos:
     hooks:
       - id: file-hygiene
         name: file hygiene
-        entry: node scripts/static-analysis/check-file-hygiene.ts
+        entry: node scripts/static-analysis/check-file-hygiene.mts
         language: system
       - id: prettier
         name: prettier
         entry: node node_modules/prettier/bin/prettier.cjs --check
         language: system
-        files: \.(ts|tsx|mjs|css|json|md|yml|yaml)$|^\.prettierrc$
+        files: \.(ts|tsx|mts|mjs|css|json|md|yml|yaml)$|^\.prettierrc$
       - id: prettier-svg
         name: prettier (svg)
         entry: node node_modules/prettier/bin/prettier.cjs --parser html --check
@@ -47,7 +47,7 @@ repos:
         name: eslint (strict type-checked, zero warnings)
         entry: node node_modules/eslint/bin/eslint.js --max-warnings=0
         language: system
-        files: \.(ts|tsx|mjs)$
+        files: \.(ts|tsx|mts|mjs)$
       - id: typecheck
         name: tsc typecheck
         entry: node node_modules/typescript/bin/tsc --noEmit
@@ -66,29 +66,29 @@ repos:
         files: \.md$
       - id: validate-json
         name: strict JSON validation
-        entry: node scripts/static-analysis/validate-json.ts
+        entry: node scripts/static-analysis/validate-json.mts
         language: system
         files: \.(json|jsonc)$|^\.prettierrc$
       - id: validate-assets
         name: PNG/WebP/SVG asset validation
-        entry: node scripts/static-analysis/validate-assets.ts
+        entry: node scripts/static-analysis/validate-assets.mts
         language: system
         files: \.(png|webp|svg)$
       - id: validate-manifest
         name: package manifest validation
-        entry: node scripts/static-analysis/validate-manifest.ts
+        entry: node scripts/static-analysis/validate-manifest.mts
         language: system
         pass_filenames: false
         always_run: true
       - id: validate-extensions
         name: full extension coverage validation
-        entry: node scripts/static-analysis/check-extensions.ts
+        entry: node scripts/static-analysis/check-extensions.mts
         language: system
         pass_filenames: false
         always_run: true
       - id: forbid-suppressions
         name: forbid suppression directives
-        entry: node scripts/static-analysis/check-suppressions.ts
+        entry: node scripts/static-analysis/check-suppressions.mts
         language: system
         pass_filenames: false
         always_run: true

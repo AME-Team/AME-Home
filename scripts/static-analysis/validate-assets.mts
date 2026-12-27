@@ -6,7 +6,7 @@ import {
   reportErrors,
   selectFiles,
   writeLine,
-} from './lib.ts'
+} from './lib.mts'
 
 const MAX_ASSET_BYTES = 1024 * 1024
 const MAX_DIMENSION = 8192

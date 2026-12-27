@@ -2,7 +2,6 @@
   "name": "ame-home",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
   "engines": {
     "node": ">=22.18.0"
   },
@@ -17,11 +16,11 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "check:extensions": "node scripts/static-analysis/check-extensions.ts",
-    "check:suppressions": "node scripts/static-analysis/check-suppressions.ts",
-    "validate:json": "node scripts/static-analysis/validate-json.ts",
-    "validate:assets": "node scripts/static-analysis/validate-assets.ts",
-    "validate:manifest": "node scripts/static-analysis/validate-manifest.ts",
+    "check:extensions": "node scripts/static-analysis/check-extensions.mts",
+    "check:suppressions": "node scripts/static-analysis/check-suppressions.mts",
+    "validate:json": "node scripts/static-analysis/validate-json.mts",
+    "validate:assets": "node scripts/static-analysis/validate-assets.mts",
+    "validate:manifest": "node scripts/static-analysis/validate-manifest.mts",
     "check:static": "npm run typecheck && npm run lint:strict && npm run format:check && npm run lint:css && npm run lint:md && npm run check:extensions && npm run check:suppressions && npm run validate:json && npm run validate:assets && npm run validate:manifest",
     "prepare": "husky"
   },

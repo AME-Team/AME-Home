@@ -6,7 +6,7 @@ import {
   reportErrors,
   selectFiles,
   writeLine,
-} from './lib.ts'
+} from './lib.mts'
 
 interface SuppressionPattern {
   label: string
