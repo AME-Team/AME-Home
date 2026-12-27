@@ -14,6 +14,7 @@
     ".json": ["prettier", "validate-json"],
     ".md": ["prettier", "markdownlint", "codespell"],
     ".mjs": ["prettier", "eslint", "codespell"],
+    ".mts": ["prettier", "eslint", "typecheck", "codespell"],
     ".png": ["validate-assets"],
     ".svg": ["prettier-svg", "validate-assets"],
     ".ts": ["prettier", "eslint", "typecheck", "codespell"],

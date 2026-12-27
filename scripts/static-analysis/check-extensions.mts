@@ -8,7 +8,7 @@ import {
   reportErrors,
   tryReadText,
   writeLine,
-} from './lib.ts'
+} from './lib.mts'
 
 interface AnalysisConfig {
   version: number

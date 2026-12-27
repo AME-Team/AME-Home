@@ -5,7 +5,7 @@ import {
   readText,
   reportErrors,
   writeLine,
-} from './lib.ts'
+} from './lib.mts'
 
 const REQUIRED_SCRIPTS = [
   'build',

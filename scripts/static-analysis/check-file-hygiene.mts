@@ -10,7 +10,7 @@ import {
   reportErrors,
   selectFiles,
   writeLine,
-} from './lib.ts'
+} from './lib.mts'
 
 const MAX_FILE_BYTES = 1024 * 1024
 
