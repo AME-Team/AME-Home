@@ -26,7 +26,7 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "lucide-react": "^1.94.0",
+    "lucide-react": "^1.96.0",
     "next": "^16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -49,7 +49,7 @@
     "stylelint-config-standard": "^41.1.0",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.77.0"
   },
   "overrides": {
     "katex": "0.18.11"
