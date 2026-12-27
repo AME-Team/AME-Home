@@ -32,6 +32,20 @@ export interface Score {
 
 export const SCORES: Score[] = [
   {
+    id: '482231',
+    title: '情けねえ',
+    titleEn: 'Nasakenee',
+    artist: { ja: 'とんねるず', en: 'Tunnels' },
+    format: 'band',
+    difficulty: 'intermediate',
+    pages: 38,
+    price: 550,
+    releasedAt: '2026-12-26',
+    url: 'https://store.piascore.com/scores/482231',
+    videoUrl: 'https://www.youtube.com/watch?v=QFJy_qYxVv4',
+    isNew: true,
+  },
+  {
     id: '473378',
     title: '聖母たちのララバイ',
     titleEn: 'Seibo-tachi no Lullaby',
@@ -43,7 +57,6 @@ export const SCORES: Score[] = [
     releasedAt: '2026-11-12',
     url: 'https://store.piascore.com/scores/473378',
     videoUrl: 'https://www.youtube.com/watch?v=lDzNWVMBbqQ',
-    isNew: true,
   },
   {
     id: '415821',
