@@ -13,6 +13,6 @@ export function isLocale(value: string): value is Locale {
   return Object.hasOwn(dictionaries, value)
 }
 
-export const getDictionary = async (locale: Locale): Promise<Dictionary> => {
+export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale]
 }

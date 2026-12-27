@@ -23,7 +23,7 @@ export default function Hero({ lang, dict }: { lang: Locale; dict: Dictionary })
             <Image
               src={penguin}
               alt={dict.images.penguinAlt}
-              priority
+              preload
               className="mb-6 size-14 rounded-full bg-gray-100 object-cover dark:bg-gray-700"
             />
             <h1

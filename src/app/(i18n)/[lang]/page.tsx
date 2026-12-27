@@ -15,7 +15,7 @@ export default async function Home({
 }): Promise<React.ReactNode> {
   const { lang } = await params
   if (!isLocale(lang)) notFound()
-  const dict = await getDictionary(lang)
+  const dict = getDictionary(lang)
 
   return (
     <>

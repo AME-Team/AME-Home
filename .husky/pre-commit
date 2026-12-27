@@ -1,5 +1,2 @@
 #!/bin/sh
-npx lint-staged
-npm run typecheck
-npm run format:check
-npm run lint:strict
+pre-commit run --show-diff-on-failure

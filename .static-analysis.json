@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "globalHooks": [
+    "file-hygiene",
+    "forbid-suppressions",
+    "gitleaks",
+    "npm-audit",
+    "npm-ls",
+    "validate-extensions",
+    "validate-manifest"
+  ],
+  "extensions": {
+    ".css": ["prettier", "stylelint"],
+    ".json": ["prettier", "validate-json"],
+    ".md": ["prettier", "markdownlint", "codespell"],
+    ".mjs": ["prettier", "eslint", "codespell"],
+    ".png": ["validate-assets"],
+    ".svg": ["prettier-svg", "validate-assets"],
+    ".ts": ["prettier", "eslint", "typecheck", "codespell"],
+    ".toml": ["gitleaks"],
+    ".tsx": ["prettier", "eslint", "typecheck", "codespell"],
+    ".webp": ["validate-assets"],
+    ".yaml": ["prettier", "yamllint", "codespell"],
+    ".yml": ["prettier", "yamllint", "codespell"]
+  },
+  "paths": {
+    ".github/workflows/": ["actionlint"]
+  },
+  "files": {
+    ".gitignore": [],
+    ".husky/pre-commit": ["shellcheck"],
+    ".prettierrc": ["prettier", "validate-json"]
+  }
+}

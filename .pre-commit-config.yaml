@@ -1,0 +1,106 @@
+---
+default_install_hook_types: [pre-commit]
+repos:
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.3
+    hooks:
+      - id: codespell
+        exclude: ^package-lock\.json$
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.12.0.1
+    hooks:
+      - id: shellcheck
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint
+        args: [-s, -c, .yamllint.yml]
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+        name: gitleaks (repository scan)
+        entry: gitleaks dir . --redact --verbose --no-banner --exit-code 1
+        pass_filenames: false
+        always_run: true
+  - repo: local
+    hooks:
+      - id: file-hygiene
+        name: file hygiene
+        entry: node scripts/static-analysis/check-file-hygiene.ts
+        language: system
+      - id: prettier
+        name: prettier
+        entry: node node_modules/prettier/bin/prettier.cjs --check
+        language: system
+        files: \.(ts|tsx|mjs|css|json|md|yml|yaml)$|^\.prettierrc$
+      - id: prettier-svg
+        name: prettier (svg)
+        entry: node node_modules/prettier/bin/prettier.cjs --parser html --check
+        language: system
+        files: \.svg$
+      - id: eslint
+        name: eslint (strict type-checked, zero warnings)
+        entry: node node_modules/eslint/bin/eslint.js --max-warnings=0
+        language: system
+        files: \.(ts|tsx|mjs)$
+      - id: typecheck
+        name: tsc typecheck
+        entry: node node_modules/typescript/bin/tsc --noEmit
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: stylelint
+        name: stylelint
+        entry: node node_modules/stylelint/bin/stylelint.mjs --max-warnings=0
+        language: system
+        files: \.css$
+      - id: markdownlint
+        name: markdownlint-cli2
+        entry: node node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs
+        language: system
+        files: \.md$
+      - id: validate-json
+        name: strict JSON validation
+        entry: node scripts/static-analysis/validate-json.ts
+        language: system
+        files: \.(json|jsonc)$|^\.prettierrc$
+      - id: validate-assets
+        name: PNG/WebP/SVG asset validation
+        entry: node scripts/static-analysis/validate-assets.ts
+        language: system
+        files: \.(png|webp|svg)$
+      - id: validate-manifest
+        name: package manifest validation
+        entry: node scripts/static-analysis/validate-manifest.ts
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: validate-extensions
+        name: full extension coverage validation
+        entry: node scripts/static-analysis/check-extensions.ts
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: forbid-suppressions
+        name: forbid suppression directives
+        entry: node scripts/static-analysis/check-suppressions.ts
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: npm-ls
+        name: npm dependency tree validation
+        entry: npm ls --depth=0
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: npm-audit
+        name: npm audit (all severities)
+        entry: npm audit --audit-level=info
+        language: system
+        pass_filenames: false
+        always_run: true
