@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&family=Noto+Sans+Mono:wght@400;500&display=swap');
+@import 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&family=Noto+Sans+Mono:wght@400;500&display=swap';
 @import 'tailwindcss';
 
 /* Tailwind v4 の dark: は既定で prefers-color-scheme を参照するため、
@@ -11,6 +11,7 @@
   --primary-hover: #004b7e;
   --primary-subtle: #ebf4fa;
   --primary-border: #99c7e8;
+
   /* 塗りボタン用。白文字で AA（4.5:1）を満たす濃さにする */
   --primary-solid: #005b99;
   --primary-solid-hover: #004b7e;
@@ -21,7 +22,6 @@
   --font-ui-en-sans: 'Noto Sans', sans-serif;
   --font-ui-en-serif: 'Noto Serif', serif;
   --font-mono-stack: 'Noto Sans Mono', 'Noto Sans JP', monospace;
-
   --font-current-ui: var(--font-ui-ja-sans);
 }
 
@@ -31,8 +31,9 @@
      通常テキストの AA（4.5:1）に届かないため、同節のコントラスト要件を優先して明るくする。 */
   --primary: #5aa3e5;
   --primary-hover: #7ab8ec;
-  --primary-subtle: rgb(59 130 196 / 0.15);
-  --primary-border: rgb(59 130 196 / 0.4);
+  --primary-subtle: rgb(59 130 196 / 15%);
+  --primary-border: rgb(59 130 196 / 40%);
+
   /* 塗りボタンは白文字とのコントラストを優先して濃いめにする */
   --primary-solid: #2f6fa8;
   --primary-solid-hover: #255c8d;
@@ -53,7 +54,6 @@ html[lang='en'] {
   --color-primary-border: var(--primary-border);
   --color-primary-solid: var(--primary-solid);
   --color-primary-solid-hover: var(--primary-solid-hover);
-
   --font-sans: var(--font-current-ui);
   --font-mono: var(--font-mono-stack);
 }

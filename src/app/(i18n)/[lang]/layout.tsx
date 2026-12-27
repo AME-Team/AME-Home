@@ -10,7 +10,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params
   if (!isLocale(lang)) notFound()
-  const dict = await getDictionary(lang)
+  const dict = getDictionary(lang)
 
   return {
     title: dict.meta.title,

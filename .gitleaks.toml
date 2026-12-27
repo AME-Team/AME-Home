@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow dependency, build output, and lockfile paths"
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)\.next/''',
+  '''(^|/)out/''',
+  '''(^|/)build/''',
+  '''(^|/)coverage/''',
+  '''(^|/)package-lock\.json$''',
+]

@@ -1,0 +1,10 @@
+---
+config:
+  default: true
+  noInlineConfig: true
+  MD013: false
+  MD041: false
+ignores:
+  - node_modules/**
+  - out/**
+  - .next/**

@@ -21,13 +21,33 @@ npm run dev # http://localhost:3000/ja
 ## 検証
 
 ```bash
+npm run check:static # すべての静的解析を一括実行
 npm run typecheck
 npm run lint:strict
+npm run lint:css
+npm run lint:md
 npm run format:check
-npm run build
 ```
 
 `npm run build` は `out/` に静的ファイルを出力します。プレビューは `npx serve out` で確認できます。
+
+### 超厳格静的解析（pre-commit / PR CI）
+
+`pre-commit` と GitHub Actions の `Code Check` は、同じ `.pre-commit-config.yaml` を
+`pre-commit run --all-files` で実行します。コミット時は Husky 経由で `pre-commit run` が動きます。
+
+- 対象拡張子は `.static-analysis.json` でフックへ対応付けており、未対応の拡張子が追加されると失敗します。
+- 全ファイル共通で、末尾空白・改行コード・BOM・最終改行・マージマーカー・大容量ファイル・大文字小文字衝突・
+  シンボリックリンク・shebang と実行権限を検査します。
+- TypeScript は strict type-checked / stylistic type-checked の ESLint、`tsc --noEmit`、Prettier で検査します。
+- CSS は stylelint、Markdown は markdownlint-cli2、YAML は yamllint、GitHub Actions は actionlint、
+  シェルは shellcheck、誤字は codespell、秘密情報は gitleaks で検査します。
+- JSON は厳格パーサーで構文・重複キー・改行コードを検査し、PNG / WebP / SVG はシグネチャ・CRC・寸法・
+  禁止要素を検査します。
+- `package.json` と `package-lock.json` の依存関係一致、`npm ls --depth=0`、`npm audit --audit-level=info` を実行します。
+- 警告・info レベルの指摘も 0 件を必須とし、静的解析を回避する抑制コメントは検出した時点で失敗します。
+
+初回のみ `pre-commit install-hooks` でフック環境を準備してください（Git フック自体は Husky が管理します）。
 
 ## デプロイ
 
