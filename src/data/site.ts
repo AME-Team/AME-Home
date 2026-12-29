@@ -92,7 +92,7 @@ export const SCORES: Score[] = [
     format: 'piano',
     difficulty: 'intermediate',
     pages: 5,
-    price: 280,
+    price: 380,
     releasedAt: '2026-03-07',
     url: 'https://store.piascore.com/scores/400414',
     videoUrl: 'https://www.youtube.com/watch?v=iwcwWh5B7KY',
