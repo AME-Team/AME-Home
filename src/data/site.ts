@@ -32,6 +32,20 @@ export interface Score {
 
 export const SCORES: Score[] = [
   {
+    id: '484154',
+    title: '学園天国',
+    titleEn: 'Gakuen Tengoku',
+    artist: { ja: 'フィンガー5', en: 'Finger 5' },
+    format: 'band',
+    difficulty: 'intermediate',
+    pages: 33,
+    price: 680,
+    releasedAt: '2026-12-30',
+    url: 'https://store.piascore.com/scores/484154',
+    videoUrl: 'https://www.youtube.com/watch?v=bekdfWuPNsA',
+    isNew: true,
+  },
+  {
     id: '482231',
     title: '情けねえ',
     titleEn: 'Nasakenee',
@@ -43,7 +57,6 @@ export const SCORES: Score[] = [
     releasedAt: '2026-12-26',
     url: 'https://store.piascore.com/scores/482231',
     videoUrl: 'https://www.youtube.com/watch?v=QFJy_qYxVv4',
-    isNew: true,
   },
   {
     id: '473378',
