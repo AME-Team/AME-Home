@@ -79,10 +79,10 @@ export const SCORES: Score[] = [
     format: 'band',
     difficulty: 'intermediate',
     pages: 38,
-    price: 480,
+    price: 680,
     releasedAt: '2026-03-20',
     url: 'https://store.piascore.com/scores/403305',
-    videoUrl: 'https://www.youtube.com/watch?v=Bj-hrVO5kts',
+    videoUrl: 'https://www.youtube.com/watch?v=89h2acMPWr8',
   },
   {
     id: '400414',
